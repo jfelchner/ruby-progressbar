@@ -551,6 +551,30 @@ describe Time do
       expect(time.estimated_wall_clock).to eql '00:30:00'
     end
 
+    it 'displays the current wall clock time if the progress is finished but the timer was never stopped' do
+      timer     = Timer.new
+      projector = Projectors::SmoothedAverage.new
+      progress  = Progress.new
+      time      = Time.new(:timer     => timer,
+                           :progress  => progress,
+                           :projector => projector)
+
+      Timecop.freeze(::Time.utc(2020, 1, 1, 0, 0, 0))
+
+      timer.start
+      projector.start
+
+      Timecop.freeze(::Time.utc(2020, 1, 1, 0, 30, 0))
+
+      progress.finish
+
+      wall_clock = time.estimated_wall_clock
+
+      Timecop.return
+
+      expect(wall_clock).to eql '00:30:00'
+    end
+
     it 'displays the estimated wall clock time if the progress is ongoing' do
       timer     = Timer.new
       projector = Projectors::SmoothedAverage.new(:strength => 0.0)

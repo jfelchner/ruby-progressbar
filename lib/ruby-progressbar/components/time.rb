@@ -45,7 +45,7 @@ class   Time
   end
 
   def estimated_wall_clock
-    return timer.stopped_at.strftime(WALL_CLOCK_FORMAT) if progress.finished?
+    return (timer.stopped_at || timer.now).strftime(WALL_CLOCK_FORMAT) if progress.finished?
     return NO_TIME_ELAPSED_TEXT unless timer.started?
 
     memo_estimated_seconds_remaining = estimated_seconds_remaining
