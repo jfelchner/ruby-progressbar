@@ -59,7 +59,7 @@ https://github.com/jfelchner/ruby-progressbar/wiki/Upgrading
                         elsif options[:running_average_rate]
                           warn RUNNING_AVERAGE_RATE_DEPRECATION_WARNING
 
-                          { :strength => options[:smoothing] }
+                          { :strength => options[:running_average_rate] }
                         else
                           {}
                         end

@@ -299,6 +299,29 @@ describe Base do
 
       expect(progressbar.to_s).to eql '00:30:00'
     end
+
+    it 'warns and uses the deprecated "running_average_rate" as the projector strength' do
+      expect_any_instance_of(ProgressBar::Base).
+        to receive(:warn).
+        with(ProgressBar::Base::RUNNING_AVERAGE_RATE_DEPRECATION_WARNING)
+
+      progressbar = ProgressBar::Base.new(:output               => output,
+                                          :running_average_rate => 0.75)
+
+      expect(progressbar.send(:projector).strength).to be 0.75
+    end
+
+    it 'prefers "smoothing" over "running_average_rate" when both are given' do
+      expect_any_instance_of(ProgressBar::Base).
+        to receive(:warn).
+        with(ProgressBar::Base::SMOOTHING_DEPRECATION_WARNING)
+
+      progressbar = ProgressBar::Base.new(:output               => output,
+                                          :smoothing            => 0.0,
+                                          :running_average_rate => 0.75)
+
+      expect(progressbar.send(:projector).strength).to be 0.0
+    end
     # rubocop:enable RSpec/AnyInstance
 
     it 'appends proper ending to string for non-TTY devices' do
